@@ -1,0 +1,293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.local/science-slide-studio/presentation.schema.json",
+  "title": "Science Presentation",
+  "type": "object",
+  "required": ["schemaVersion", "id", "title", "audience", "learningObjectives", "theme", "chapters", "slides", "assets", "metadata"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "audience": { "type": "string" },
+    "learningObjectives": { "type": "array", "items": { "type": "string" } },
+    "stage": {
+      "type": "object",
+      "required": ["orientation", "aspectRatio", "width", "height"],
+      "oneOf": [
+        {
+          "required": ["orientation"],
+          "properties": {
+            "orientation": { "const": "landscape" },
+            "aspectRatio": { "const": "16:9" },
+            "width": { "const": 960 },
+            "height": { "const": 540 }
+          }
+        },
+        {
+          "required": ["orientation", "safeInsets", "safeWidth"],
+          "properties": {
+            "orientation": { "const": "portrait" },
+            "aspectRatio": { "const": "9:16" },
+            "width": { "const": 540 },
+            "height": { "const": 960 },
+            "safeInsets": {
+              "type": "object",
+              "required": ["left", "right"],
+              "properties": {
+                "left": { "const": 52 },
+                "right": { "const": 52 }
+              }
+            },
+            "safeWidth": { "const": 436 }
+          }
+        }
+      ],
+      "properties": {
+        "orientation": { "enum": ["landscape", "portrait"] },
+        "aspectRatio": { "enum": ["16:9", "9:16"] },
+        "width": { "enum": [960, 540] },
+        "height": { "enum": [540, 960] },
+        "safeInsets": {
+          "type": "object",
+          "required": ["left", "right"],
+          "properties": {
+            "left": { "type": "number", "minimum": 0 },
+            "right": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "safeWidth": { "type": "number", "minimum": 1 },
+        "diagramBox": {
+          "type": "object",
+          "properties": {
+            "width": { "type": "number" },
+            "height": { "type": "number" }
+          }
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": ["id", "tokens", "motionProfile"],
+      "properties": {
+        "id": { "type": "string" },
+        "tokens": { "type": "object", "additionalProperties": { "type": "string" } },
+        "motionProfile": { "enum": ["cinematic", "minimalist", "technical", "futuristic", "custom"] }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "slideIds"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "slideIds": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/slide" }
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/asset" }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["language", "createdAt", "sourceRefs"],
+      "properties": {
+        "language": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "sourceRefs": { "type": "array", "items": { "$ref": "#/definitions/sourceRef" } }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "slide": {
+      "type": "object",
+      "required": ["id", "chapterId", "title", "sceneIds", "primarySceneId", "layout", "visualGoal", "narrationIds"],
+      "properties": {
+        "id": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "title": { "type": "string" },
+        "sceneIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "primarySceneId": { "type": "string" },
+        "layout": {
+          "type": "object",
+          "required": ["id"],
+          "properties": {
+            "id": { "type": "string" },
+            "grid": { "type": "string" },
+            "slots": { "type": "object", "additionalProperties": { "type": "string" } }
+          }
+        },
+        "visualGoal": { "type": "string" },
+        "narrationIds": { "type": "array", "items": { "type": "string" } },
+        "transitionIn": { "$ref": "#/definitions/transition" },
+        "transitionOut": { "$ref": "#/definitions/transition" },
+        "metadata": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": ["id", "slideId", "order", "durationMs", "visualElements", "animationIds"],
+      "properties": {
+        "id": { "type": "string" },
+        "slideId": { "type": "string" },
+        "order": { "type": "integer", "minimum": 0 },
+        "title": { "type": "string" },
+        "durationMs": { "type": "number", "exclusiveMinimum": 0 },
+        "background": { "$ref": "#/definitions/visualElement" },
+        "visualElements": { "type": "array", "items": { "$ref": "#/definitions/visualElement" } },
+        "animationIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "visualElement": {
+      "type": "object",
+      "required": ["id", "kind", "role", "bbox", "z"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["text", "shape", "image", "svg", "diagram", "chart", "group", "canvas", "three"] },
+        "role": { "enum": ["title", "body", "label", "actor", "connector", "chart", "model", "decoration"] },
+        "bbox": {
+          "type": "object",
+          "required": ["x", "y", "w", "h"],
+          "properties": {
+            "x": { "type": "number", "minimum": 0, "maximum": 1 },
+            "y": { "type": "number", "minimum": 0, "maximum": 1 },
+            "w": { "type": "number", "minimum": 0, "maximum": 1 },
+            "h": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "z": { "type": "number" },
+        "content": {},
+        "assetId": { "type": "string" },
+        "a11y": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "animation": {
+      "type": "object",
+      "required": ["id", "schemaVersion", "slideId", "sceneId", "category", "goal", "description", "targetIds", "parameters", "timeBase", "startMs", "delayMs", "durationMs", "easing", "steps", "dependencies", "playbackMode", "component", "lifecycle"],
+      "properties": {
+        "id": { "type": "string" },
+        "schemaVersion": { "const": "1.0" },
+        "slideId": { "type": "string" },
+        "sceneId": { "type": "string" },
+        "category": { "enum": ["kinetic-typography", "morphing", "camera", "diagram", "particle-data-flow", "exploded-cutaway", "split-comparison", "data-visualization", "depth-3d", "transition-vfx"] },
+        "goal": { "type": "string" },
+        "description": { "type": "string" },
+        "targetIds": { "type": "array", "items": { "type": "string" } },
+        "parameters": { "type": "object", "additionalProperties": true },
+        "timeBase": { "enum": ["scene", "slide", "presentation"] },
+        "startMs": { "type": "number", "minimum": 0 },
+        "delayMs": { "type": "number", "minimum": 0 },
+        "durationMs": { "type": "number", "exclusiveMinimum": 0 },
+        "easing": { "type": "string" },
+        "steps": { "type": "array", "items": { "$ref": "#/definitions/step" } },
+        "dependencies": { "type": "array", "items": { "type": "string" } },
+        "playbackMode": { "enum": ["auto", "step", "both"] },
+        "component": { "$ref": "#/definitions/component" },
+        "lifecycle": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["id", "index", "label", "atMs", "durationMs", "holdMs"],
+      "properties": {
+        "id": { "type": "string" },
+        "index": { "type": "integer", "minimum": 0 },
+        "label": { "type": "string" },
+        "atMs": { "type": "number", "minimum": 0 },
+        "durationMs": { "type": "number", "minimum": 0 },
+        "holdMs": { "type": "number", "minimum": 0 },
+        "actions": { "type": "array", "items": { "type": "string" } },
+        "cueIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": ["packageId", "version", "module", "exportName"],
+      "properties": {
+        "packageId": { "type": "string" },
+        "version": { "type": "string" },
+        "module": { "type": "string" },
+        "exportName": { "type": "string" },
+        "integrity": { "type": "string" }
+      }
+    },
+    "narration": {
+      "type": "object",
+      "required": ["id", "slideId", "segments"],
+      "properties": {
+        "id": { "type": "string" },
+        "slideId": { "type": "string" },
+        "sceneId": { "type": "string" },
+        "segments": { "type": "array", "items": { "$ref": "#/definitions/narrationSegment" } }
+      }
+    },
+    "narrationSegment": {
+      "type": "object",
+      "required": ["id", "text", "startMs", "durationMs", "status", "syncPoints"],
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" },
+        "startMs": { "type": "number", "minimum": 0 },
+        "durationMs": { "type": "number", "minimum": 0 },
+        "audioAssetId": { "type": "string" },
+        "takeId": { "type": "string" },
+        "status": { "enum": ["empty", "recorded", "stale", "verified"] },
+        "syncPoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["atMs"],
+            "properties": {
+              "atMs": { "type": "number", "minimum": 0 },
+              "label": { "type": "string" },
+              "textRange": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+            }
+          }
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": ["type", "durationMs", "easing"],
+      "properties": {
+        "type": { "enum": ["fade", "slide", "zoom", "morph", "wipe", "mask", "blur", "glitch", "particle", "custom"] },
+        "durationMs": { "type": "number", "minimum": 0 },
+        "easing": { "type": "string" },
+        "direction": { "type": "string" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["id", "kind", "path", "mimeType"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["image", "font", "audio", "video", "data", "module"] },
+        "path": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "sha256": { "type": "string" },
+        "license": { "type": "string" }
+      }
+    },
+    "sourceRef": {
+      "type": "object",
+      "required": ["id", "title", "claims"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "citation": { "type": "string" },
+        "verifiedAt": { "type": "string" },
+        "claims": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

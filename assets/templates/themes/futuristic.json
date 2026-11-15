@@ -1,0 +1,15 @@
+{
+  "id": "futuristic",
+  "motionProfile": "futuristic",
+  "tokens": {
+    "background": "#060b18",
+    "surface": "#0c1730",
+    "text": "#ecf5ff",
+    "muted": "#89a6d4",
+    "accent": "#53f4d1",
+    "accentSecondary": "#a78bfa",
+    "line": "#203b66",
+    "fontSans": "system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif",
+    "fontMono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+  }
+}

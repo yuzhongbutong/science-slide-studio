@@ -1,0 +1,15 @@
+{
+  "id": "minimalist",
+  "motionProfile": "minimalist",
+  "tokens": {
+    "background": "#f7f8fa",
+    "surface": "#ffffff",
+    "text": "#161b22",
+    "muted": "#667085",
+    "accent": "#0f766e",
+    "accentSecondary": "#334155",
+    "line": "#d7dce3",
+    "fontSans": "system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif",
+    "fontMono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+  }
+}

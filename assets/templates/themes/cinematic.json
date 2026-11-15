@@ -1,0 +1,15 @@
+{
+  "id": "cinematic",
+  "motionProfile": "cinematic",
+  "tokens": {
+    "background": "#05070d",
+    "surface": "#11141d",
+    "text": "#f6f1e8",
+    "muted": "#b8b0a2",
+    "accent": "#f0b35b",
+    "accentSecondary": "#5fa8ff",
+    "line": "#34313a",
+    "fontSans": "system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif",
+    "fontMono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+  }
+}

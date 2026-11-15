@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.local/science-slide-studio/recording.schema.json",
+  "title": "Recording Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "recordingId", "presentationId", "mode", "startedAt", "clockOriginMs", "durationMs", "cues"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "recordingId": { "type": "string" },
+    "presentationId": { "type": "string" },
+    "slideId": { "type": "string" },
+    "mode": { "enum": ["slide", "segment", "presentation", "screen"] },
+    "startedAt": { "type": "string" },
+    "clockOriginMs": { "type": "number", "minimum": 0 },
+    "mimeType": { "type": "string" },
+    "videoAssetId": { "type": "string" },
+    "audioAssetIds": { "type": "array", "items": { "type": "string" } },
+    "durationMs": { "type": "number", "minimum": 0 },
+    "stageRect": { "type": "object", "additionalProperties": true },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "atMs", "refId"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["slide-enter", "slide-exit", "step-enter", "narration-start", "narration-end", "capture-start", "capture-stop"] },
+          "atMs": { "type": "number", "minimum": 0 },
+          "refId": { "type": "string" },
+          "payload": { "type": "object", "additionalProperties": true }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

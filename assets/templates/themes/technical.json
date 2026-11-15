@@ -1,0 +1,15 @@
+{
+  "id": "technical",
+  "motionProfile": "technical",
+  "tokens": {
+    "background": "#08111f",
+    "surface": "#0d1729",
+    "text": "#edf4ff",
+    "muted": "#8ea8cc",
+    "accent": "#66d9ff",
+    "accentSecondary": "#8b7dff",
+    "line": "#233a5c",
+    "fontSans": "system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif",
+    "fontMono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+  }
+}
