@@ -1,6 +1,6 @@
 ---
 name: science-slide-studio
-description: Design and generate science explainer videos as a single self-contained static HTML deck. Use for content analysis, visual storytelling, default 16:9 or optional 9:16 storyboard, slide/scene design, narration mapping, rich inline Canvas/CSS animation, playback controls, and recording handoff. Do not use for standalone animation packages; request motion design from science-motion-studio and inline the accepted renderer.
+description: Create or edit science slides and interactive presentations only when the requested deliverable is an HTML slide or HTML slide deck, delivered as a self-contained static HTML file with narration and rich animation. Do not use for non-HTML slides, direct video generation or rendering, MP4/WebM, short videos, or HTML-to-video projects without a requested HTML slide deliverable. For HTML slide animation components, coordinate with science-motion-studio through the public handoff.
 metadata:
   short-description: "Design rich single-file HTML science decks"
   version: "0.6.0"
@@ -16,7 +16,7 @@ Turn a science topic, script, outline, or technical document into a designed exp
 Generate one self-contained `.html` file that the user can double-click and open through `file://`.
 
 - Default: a landscape 16:9 stage on a 960x540 logical canvas, with CSS scaling and a 2x backing store.
-- Optional: a portrait 9:16 stage on a 540x960 logical canvas for short-video delivery.
+- Optional: a portrait 9:16 HTML slide stage on a 540x960 logical canvas, also suitable for later recording.
 - Right: the synchronized narration prompter, chapter navigation, timing, speed, and playback controls.
 - Inside the stage: slide composition, Canvas/SVG/DOM animation, scene transitions, progress, and a clean-capture mode.
 - All CSS, JavaScript, presentation data, and small assets are inline. No server, build step, module import, `fetch`, CDN, or network request is required.
@@ -25,8 +25,8 @@ Choose one template before designing the storyboard:
 
 | Target | Template | Logical stage | Content canvas |
 |---|---|---|---|
-| Desktop, course, YouTube, default | `assets/templates/static-deck/landscape.html` | 960x540 | 864x300 |
-| Douyin, Reels, Shorts, vertical | `assets/templates/static-deck/portrait.html` | 540x960 | 468x480 |
+| Landscape HTML slides, desktop, course, default | `assets/templates/static-deck/landscape.html` | 960x540 | 864x300 |
+| Portrait HTML slides, optionally recorded for Douyin/Reels/Shorts | `assets/templates/static-deck/portrait.html` | 540x960 | 468x480 |
 
 Replace the template's sample story and scene renderers; keep the single-file runtime shell. The bundled TLS sample is a QA fixture, not required content.
 
@@ -40,11 +40,11 @@ Do not fill the full 540px width with essential content. A 9:16 video is often d
 - Open the portrait template with `?safe=1` to show the cover-safe overlay; remove or hide it before delivery.
 - Add `data-safe-x="52"` and `data-safe-width="436"` to the `<html>` element so validators can check the contract.
 
-The visual quality bar is a canvas-essay format: one clear visual argument per slide, a number of readable animation steps that matches the visual phases, and a visible change on every step. A multi-slide deck should normally use at least four different scene grammars, three animation categories, and two layout variants. Do not reuse one layout or one reveal for the whole video.
+The visual quality bar is a canvas-essay format: one clear visual argument per slide, a number of readable animation steps that matches the visual phases, and a visible change on every step. A multi-slide deck should normally use at least four different scene grammars, three animation categories, and two layout variants. Do not reuse one layout or one reveal for the whole deck.
 
 ## When To Use
 
-Use this skill to:
+Use this skill only when the user requests an HTML slide, HTML slide deck, or interactive HTML slide presentation. Within that scope, use it to:
 
 - analyze a topic, script, outline, article, or technical document;
 - build a knowledge structure and chapter/slide/scene breakdown;
@@ -55,6 +55,16 @@ Use this skill to:
 - prepare narration, re-record, screen-capture, and source-verification handoff.
 
 Do not use it to build a standalone animation package or a separate renderer product. For reusable motion design, use the public handoff in `references/motion-handoff.md`; if `science-motion-studio` is available, ask the coordinating Codex agent to load it.
+
+### Entry Boundary
+
+- Create or edit an HTML slide or animated HTML slide deck: use this skill.
+- Create an HTML slide deck that the user will later record as a video: use this skill for the deck; keep the recording handoff.
+- Generate or render a video directly: do not use this skill or delegate the video work to `science-motion-studio`. Follow the requested video workflow.
+- A science topic, narration script, storyboard, 16:9/9:16 format, or HTML implementation alone does not establish HTML slide intent. Do not convert a video request into a slide deck.
+- Non-HTML slides, including PowerPoint-only deliverables, are outside this skill's scope.
+- If HTML slides and a video are both requested, use this skill only to create or edit the HTML slides; follow the video workflow for rendering.
+- If the deliverable is genuinely unclear, clarify whether the user wants HTML slides or a rendered video before choosing this workflow.
 
 ## Workflow
 

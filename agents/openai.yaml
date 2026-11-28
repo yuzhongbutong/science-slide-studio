@@ -1,7 +1,7 @@
 interface:
   display_name: "Science Slide Studio"
-  short_description: "Generate rich single-file 16:9 or 9:16 science decks"
+  short_description: "Create rich single-file HTML science slide decks"
   brand_color: "#0F766E"
-  default_prompt: "Use $science-slide-studio to turn this science topic or script into a storyboarded single-file static HTML deck. Default to a 16:9 animated stage; use the 9:16 portrait template with a Douyin cover-safe area when the user targets short video."
+  default_prompt: "Use $science-slide-studio to create or edit a single-file animated HTML science slide deck in 16:9 or portrait 9:16; do not use it for direct video generation or rendering."
 policy:
   allow_implicit_invocation: true
